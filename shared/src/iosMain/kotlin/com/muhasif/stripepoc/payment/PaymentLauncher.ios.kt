@@ -1,14 +1,15 @@
-package com.example.shop.payment
+package com.muhasif.stripepoc.payment
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.muhasif.stripepoc.payment.PaymentOutcome
-import com.muhasif.stripepoc.payment.PaymentSession
+import com.muhasif.stripepoc.models.PaymentOutcome
+import com.muhasif.stripepoc.models.PaymentSession
 
 /** Implemented in Swift, because Stripe's PaymentSheet is a Swift-only API. */
+
 interface IosPaymentPresenter {
     fun present(session: PaymentSession, handler: IosPaymentResultHandler)
 }

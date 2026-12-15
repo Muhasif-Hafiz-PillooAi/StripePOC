@@ -2,21 +2,13 @@ package com.muhasif.stripepoc.checkout
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.shop.payment.PaymentBackend
-import com.muhasif.stripepoc.payment.PaymentOutcome
-import com.muhasif.stripepoc.payment.PaymentSession
+import com.muhasif.stripepoc.payment.PaymentBackend
+import com.muhasif.stripepoc.models.CheckoutState
+import com.muhasif.stripepoc.models.PaymentOutcome
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-
-sealed interface CheckoutState {
-    data object Idle : CheckoutState
-    data object Loading : CheckoutState
-    data class ReadyToPay(val session: PaymentSession) : CheckoutState
-    data object Paying : CheckoutState
-    data class Finished(val outcome: PaymentOutcome) : CheckoutState
-}
 
 class CheckoutViewModel(private val backend: PaymentBackend) : ViewModel() {
     private val _state = MutableStateFlow<CheckoutState>(CheckoutState.Idle)
@@ -24,7 +16,7 @@ class CheckoutViewModel(private val backend: PaymentBackend) : ViewModel() {
 
     fun checkout(orderId: String) {
         val current = _state.value
-        if (current != CheckoutState.Idle && current !is CheckoutState.Finished) return // no double taps
+        if (current != CheckoutState.Idle && current !is CheckoutState.Finished) return // No double taps
 
         _state.value = CheckoutState.Loading
         viewModelScope.launch {

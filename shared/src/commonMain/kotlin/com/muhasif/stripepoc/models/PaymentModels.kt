@@ -1,6 +1,4 @@
-package com.muhasif.stripepoc.payment
-
-const val MERCHANT_NAME = "My Shop"
+package com.muhasif.stripepoc.models
 
 data class StripeCustomer(
     val customerId: String,

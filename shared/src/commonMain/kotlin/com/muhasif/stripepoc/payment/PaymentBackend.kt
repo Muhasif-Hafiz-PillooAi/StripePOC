@@ -1,8 +1,7 @@
-package com.example.shop.payment
+package com.muhasif.stripepoc.payment
 
-import com.muhasif.stripepoc.payment.PaymentSession
-import com.muhasif.stripepoc.payment.StripeCustomer
-import com.muhasif.stripepoc.payment.StripeTestConfig
+import com.muhasif.stripepoc.models.PaymentSession
+import com.muhasif.stripepoc.models.StripeCustomer
 import kotlinx.coroutines.delay
 
 /** The only thing that changes when your real backend is ready. */

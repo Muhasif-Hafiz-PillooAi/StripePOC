@@ -1,4 +1,4 @@
-package com.muhasif.stripepoc
+package com.muhasif.stripepoc.checkout
 
 
 import androidx.compose.foundation.background
@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-object PilloAiBrand {
+object PillooAi {
     const val NAME = "Pilloo Ai"
 
     val Primary = Color(0xFF3385ff)
@@ -27,13 +27,12 @@ object PilloAiBrand {
     val TextSecondary = Color(0xFF6E6B80)
 }
 
-/** Placeholder logo. Swap the body for painterResource(Res.drawable.pilloo_logo) later. */
 @Composable
 fun PilloAiLogo(size: Dp = 72.dp, modifier: Modifier = Modifier) {
     Box(
-        modifier = modifier.size(size).clip(CircleShape).background(PilloAiBrand.Primary),
+        modifier = modifier.size(size).clip(CircleShape).background(PillooAi.Primary),
         contentAlignment = Alignment.Center,
     ) {
-        Text("P", color = PilloAiBrand.OnPrimary, fontSize = (size.value * 0.5f).sp, fontWeight = FontWeight.Bold)
+        Text("P", color = PillooAi.OnPrimary, fontSize = (size.value * 0.5f).sp, fontWeight = FontWeight.Bold)
     }
 }

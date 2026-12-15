@@ -1,4 +1,4 @@
-package com.example.shop.payment
+package com.muhasif.stripepoc.payment
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -7,8 +7,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
-import com.muhasif.stripepoc.PilloAiBrand
-import com.muhasif.stripepoc.payment.PaymentOutcome
+import com.muhasif.stripepoc.checkout.PillooAi
+import com.muhasif.stripepoc.models.PaymentOutcome
 import com.stripe.android.PaymentConfiguration
 import com.stripe.android.paymentsheet.PaymentSheet
 import com.stripe.android.paymentsheet.PaymentSheetResult
@@ -26,7 +26,7 @@ actual fun rememberPaymentLauncher(onResult: (PaymentOutcome) -> Unit): PaymentL
         PaymentLauncher { session ->
             PaymentConfiguration.init(context, session.publishableKey)
 
-            val brand = PilloAiBrand.Primary.toArgb()
+            val brand = PillooAi.Primary.toArgb()
 
             // Same colors for light and dark mode, so the Pay button is always branded.
             val appearance = PaymentSheet.Appearance(

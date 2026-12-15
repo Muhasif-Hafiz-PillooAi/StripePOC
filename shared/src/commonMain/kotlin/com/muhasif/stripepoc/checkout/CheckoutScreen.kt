@@ -1,5 +1,4 @@
-package com.example.shop.checkout
-
+package com.muhasif.stripepoc.checkout
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -12,13 +11,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.shop.payment.FakePaymentBackend
-import com.muhasif.stripepoc.payment.PaymentOutcome
-import com.example.shop.payment.rememberPaymentLauncher
-import com.muhasif.stripepoc.PilloAiBrand
-import com.muhasif.stripepoc.PilloAiLogo
-import com.muhasif.stripepoc.checkout.CheckoutState
-import com.muhasif.stripepoc.checkout.CheckoutViewModel
+import com.muhasif.stripepoc.payment.FakePaymentBackend
+import com.muhasif.stripepoc.models.PaymentOutcome
+import com.muhasif.stripepoc.payment.rememberPaymentLauncher
+import com.muhasif.stripepoc.models.CheckoutState
 
 @Composable
 fun CheckoutScreen(
@@ -26,8 +22,8 @@ fun CheckoutScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val launcher = rememberPaymentLauncher(viewModel::onPaymentResult)
-
     val ready = state as? CheckoutState.ReadyToPay
+
     LaunchedEffect(ready) {
         if (ready != null) {
             viewModel.onSheetLaunched()
@@ -40,29 +36,29 @@ fun CheckoutScreen(
     val paid = outcome == PaymentOutcome.Completed
 
     Column(
-        modifier = Modifier.fillMaxSize().background(PilloAiBrand.Background)
+        modifier = Modifier.fillMaxSize().background(PillooAi.Background)
             .safeDrawingPadding().padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.height(32.dp))
         PilloAiLogo()
         Spacer(Modifier.height(12.dp))
-        Text(PilloAiBrand.NAME, fontSize = MaterialTheme.typography.headlineSmall.fontSize,
-            fontWeight = FontWeight.Bold, color = PilloAiBrand.TextPrimary)
-        Text("Secure checkout", color = PilloAiBrand.TextSecondary)
+        Text(PillooAi.NAME, fontSize = MaterialTheme.typography.headlineSmall.fontSize,
+            fontWeight = FontWeight.Bold, color = PillooAi.TextPrimary)
+        Text("Secure checkout", color = PillooAi.TextSecondary)
 
         Spacer(Modifier.height(32.dp))
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = PilloAiBrand.Surface),
+            colors = CardDefaults.cardColors(containerColor = PillooAi.Surface),
         ) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Order summary", color = PilloAiBrand.TextSecondary)
+                Text("Order summary", color = PillooAi.TextSecondary)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("Pilloo Ai plan", color = PilloAiBrand.TextPrimary)
+                    Text("Pilloo Ai plan", color = PillooAi.TextPrimary)
                     // Display only. Keep equal to your test PaymentIntent amount.
-                    Text("$10.99", fontWeight = FontWeight.Bold, color = PilloAiBrand.TextPrimary)
+                    Text("$10.99", fontWeight = FontWeight.Bold, color = PillooAi.TextPrimary)
                 }
             }
         }
@@ -70,8 +66,8 @@ fun CheckoutScreen(
         Spacer(Modifier.weight(1f))
 
         when (outcome) {
-            PaymentOutcome.Completed -> Text("Payment submitted. Thank you!", color = PilloAiBrand.TextPrimary)
-            PaymentOutcome.Canceled -> Text("Payment canceled.", color = PilloAiBrand.TextSecondary)
+            PaymentOutcome.Completed -> Text("Payment submitted. Thank you!", color = PillooAi.TextPrimary)
+            PaymentOutcome.Canceled -> Text("Payment canceled.", color = PillooAi.TextSecondary)
             is PaymentOutcome.Failed -> Text(outcome.message, color = MaterialTheme.colorScheme.error)
             null -> Unit
         }
@@ -83,9 +79,9 @@ fun CheckoutScreen(
             modifier = Modifier.fillMaxWidth().height(56.dp),
             shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = PilloAiBrand.Primary, contentColor = PilloAiBrand.OnPrimary),
+                containerColor = PillooAi.Primary, contentColor = PillooAi.OnPrimary),
         ) {
-            if (busy) CircularProgressIndicator(Modifier.size(24.dp), color = PilloAiBrand.OnPrimary, strokeWidth = 2.dp)
+            if (busy) CircularProgressIndicator(Modifier.size(24.dp), color = PillooAi.OnPrimary, strokeWidth = 2.dp)
             else Text(if (paid) "Paid" else "Pay $10.99", fontWeight = FontWeight.SemiBold)
         }
     }

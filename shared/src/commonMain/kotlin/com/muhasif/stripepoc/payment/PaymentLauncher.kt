@@ -1,8 +1,8 @@
-package com.example.shop.payment
+package com.muhasif.stripepoc.payment
 
 import androidx.compose.runtime.Composable
-import com.muhasif.stripepoc.payment.PaymentOutcome
-import com.muhasif.stripepoc.payment.PaymentSession
+import com.muhasif.stripepoc.models.PaymentOutcome
+import com.muhasif.stripepoc.models.PaymentSession
 
 fun interface PaymentLauncher {
     fun launch(session: PaymentSession)
